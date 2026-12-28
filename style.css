@@ -27,6 +27,32 @@ body{background:var(--cream)}
 .finale{background:radial-gradient(ellipse at center,#fae4ec 0,transparent 63%),var(--cream)}.back-top{border-radius:999px;border:1px solid #e4b8c9;padding:12px 18px}
 @media(max-width:620px){.story-card{min-height:205px;padding:27px 20px;gap:13px;border-radius:20px}.story-icon{width:40px;height:40px;flex-basis:40px;font-size:18px}.story-card h3{font-size:14px}.story-card p{font-size:9px}.story-label{font-size:8px}.story-heart{right:22px;bottom:10px}.memory-grid{gap:12px}}
 
+/* New year details */
+.hero{isolation:isolate}
+.hero:before{content:'';position:absolute;z-index:-1;width:270px;height:270px;right:-135px;bottom:7%;border:1px solid #e9c9d5;border-radius:50%;box-shadow:0 0 0 24px #f5e6eb55,0 0 0 48px #f5e6eb35}
+.festive-garland{position:absolute;z-index:1;top:76px;left:0;right:0;height:43px;display:flex;align-items:flex-start;justify-content:center;gap:0;pointer-events:none;color:#c65d87;opacity:.8}
+.festive-garland i{display:block;width:clamp(35px,8vw,120px);height:19px;margin-top:-7px;border-bottom:1px solid #d9a7bb;border-radius:0 0 50% 50%}
+.festive-garland span{font:16px serif;color:#c65d87;transform:translateY(8px)}
+.festive-garland span:nth-of-type(even){color:#d8a9ba;transform:translateY(12px);font-size:12px}
+.new-year-pill{width:max-content;max-width:100%;display:flex;align-items:center;gap:9px;padding:8px 13px;margin-bottom:18px;border:1px solid #edd5df;border-radius:999px;background:#fff9fbad;color:#9e5270;font-size:9px;box-shadow:0 6px 20px #8a476009}
+.new-year-pill>span{font:15px serif;color:#d2a56e}.new-year-pill b{padding-right:9px;border-right:1px solid #e8cbd7;font:11px 'Playfair Display',serif;color:#bf6a8c}
+.hero-confetti{position:absolute;inset:85px 0 0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-confetti span{position:absolute;color:#d88eaa;opacity:.35;font:18px serif;animation:float-heart 7s ease-in-out infinite}
+.hero-confetti span:nth-child(1){top:23%;left:8%;font-size:23px}.hero-confetti span:nth-child(2){top:65%;left:19%;animation-delay:-2s}.hero-confetti span:nth-child(3){top:18%;right:42%;animation-delay:-4s}.hero-confetti span:nth-child(4){top:77%;right:10%;font-size:14px;animation-delay:-1s}.hero-confetti span:nth-child(5){top:42%;left:4%;font-size:12px;animation-delay:-3s}.hero-confetti span:nth-child(6){top:11%;right:15%;font-size:13px;animation-delay:-5s}
+.hero-copy,.hero-art{z-index:2}
+.hero-art{filter:drop-shadow(0 15px 28px #8a47600b)}
+.photo-main img,.photo-small img,.letter-photo img,.about-image img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.photo-main:hover img,.letter-photo:hover img,.about-image:hover img{transform:scale(1.035);filter:saturate(1)}
+.sparkle{animation:twinkle 2.8s ease-in-out infinite}.s2{animation-delay:.9s}.s3{animation-delay:1.7s}
+.story-card{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}.story-card:hover{border-color:#e7bfd0}.story-icon{transition:transform .3s,background .3s}.story-card:hover .story-icon{transform:rotate(-9deg) scale(1.08);background:#f7dce7}
+.letter-card{position:relative}.letter-card:before{content:'✧';position:absolute;top:-13px;right:22px;color:#d8a9ba;font:22px serif;background:var(--cream);padding:0 8px}
+.traits>div{transition:padding .25s,color .25s}.traits>div:hover{padding-right:8px}.traits>div:hover>span{color:#f5cfdd}
+a:focus-visible{outline:2px solid #a54470;outline-offset:5px;border-radius:4px}
+@keyframes float-heart{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@media(max-width:620px){.festive-garland{top:64px;height:30px}.festive-garland i{width:7vw;height:14px}.festive-garland span{font-size:13px}.hero{padding-top:94px}.new-year-pill{font-size:8px;margin-bottom:14px}.hero-confetti{inset:70px 0 0}.hero-confetti span:nth-child(3){right:18%}.hero-confetti span:nth-child(4){right:4%}.hero:before{width:180px;height:180px;right:-100px;bottom:14%}}
+@media(prefers-reduced-motion:reduce){.hero-confetti span,.sparkle{animation:none}}
+
 /* Image polish and balanced portrait layout in the description section */
 .about-image{width:300px;height:auto;aspect-ratio:1/1;overflow:visible;flex-shrink:0}
 .about-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%;border-radius:24px 145px 24px 24px;box-shadow:0 18px 45px #100b102e}
@@ -37,3 +63,18 @@ body{background:var(--cream)}
 .traits small{line-height:1.8}
 @media(max-width:850px){.about-image{width:260px}}
 @media(max-width:620px){.about-image{width:min(72vw,270px);height:auto;aspect-ratio:1/1;margin-right:12px}.about-image-note{left:-15px;bottom:14px}.traits p{flex-direction:row;gap:8px;align-items:baseline}}
+
+/* Little moments Habiba can play with */
+.story-heart{width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;font-size:23px;transition:transform .2s,background .2s,color .2s}
+.story-heart:hover{transform:scale(1.16);background:#f9e4ec}.story-heart[aria-pressed="true"]{color:#c94778;background:#f9e4ec;animation:heart-pop .35s ease-out}
+.gift-button{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:27px auto 2px;padding:13px 20px;border:1px solid #e5b8c9;border-radius:999px;background:#fff9fb;color:#a54470;font:500 10px var(--font);cursor:pointer;box-shadow:0 8px 24px #8a476014;transition:transform .25s,box-shadow .25s,background .25s}
+.gift-button:hover{transform:translateY(-3px) rotate(-1deg);background:#fff;box-shadow:0 13px 28px #8a476024}.gift-button span{font-size:18px;transition:transform .3s}.gift-button:hover span{transform:rotate(10deg) scale(1.12)}
+.gift-dialog{position:fixed;width:min(460px,calc(100% - 36px));padding:42px 38px 34px;border:1px solid #efd4df;border-radius:26px;background:linear-gradient(145deg,#fffdfd,#fff1f5);color:var(--ink);text-align:center;box-shadow:0 28px 90px #3013214d}
+.gift-dialog::backdrop{background:#20131dcc;backdrop-filter:blur(5px)}.gift-dialog[open]{animation:gift-in .35s cubic-bezier(.2,.8,.2,1)}
+.gift-close{position:absolute;top:13px;left:16px;width:34px;height:34px;border:0;border-radius:50%;background:#f8e7ed;color:#9d5270;font-size:23px;line-height:1;cursor:pointer}.gift-close:hover{background:#efd4df}
+.gift-sparkle{margin-bottom:13px;color:#c65d87;font:24px serif;letter-spacing:8px}.gift-dialog .eyebrow{justify-content:center;margin:0}.gift-dialog h2{margin:15px 0;font-size:31px;font-weight:400}.gift-dialog h2 em{font-family:'Playfair Display',serif;color:#a54470}.gift-dialog>p:not(.eyebrow){font-size:12px;line-height:2.2;color:#806b76}.gift-sign{display:block;margin-top:22px;color:#a54470;font-size:11px}
+.heart-particle{position:fixed;z-index:100;pointer-events:none;color:#c65d87;font:16px serif;text-shadow:0 2px 8px #c65d8740;animation:heart-float .85s ease-out forwards}
+@keyframes heart-float{to{opacity:0;transform:translate(var(--drift),-72px) rotate(24deg) scale(.65)}}
+@keyframes heart-pop{50%{transform:scale(1.3)}}@keyframes gift-in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:620px){.gift-dialog{padding:40px 24px 28px}.gift-dialog h2{font-size:27px}.gift-dialog>p:not(.eyebrow){font-size:11px}.gift-button{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.heart-particle{animation:none;display:none}.gift-dialog[open]{animation:none}.story-heart[aria-pressed="true"]{animation:none}}

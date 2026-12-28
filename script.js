@@ -30,3 +30,45 @@ document.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item
 window.addEventListener('scroll', updatePageState, { passive: true });
 window.addEventListener('resize', updatePageState);
 updatePageState();
+
+const giftButton = document.getElementById('giftButton');
+const giftDialog = document.getElementById('giftDialog');
+const giftClose = giftDialog.querySelector('.gift-close');
+
+function heartBurst(source, amount = 7) {
+  const bounds = source.getBoundingClientRect();
+  const centerX = bounds.left + bounds.width / 2;
+  const centerY = bounds.top + bounds.height / 2;
+  const symbols = ['♥', '♡', '✦'];
+
+  for (let i = 0; i < amount; i += 1) {
+    const particle = document.createElement('span');
+    particle.className = 'heart-particle';
+    particle.textContent = symbols[i % symbols.length];
+    particle.style.left = `${centerX + (Math.random() - 0.5) * 44}px`;
+    particle.style.top = `${centerY + (Math.random() - 0.5) * 20}px`;
+    particle.style.setProperty('--drift', `${(Math.random() - 0.5) * 130}px`);
+    document.body.append(particle);
+    particle.addEventListener('animationend', () => particle.remove(), { once: true });
+  }
+}
+
+giftButton.addEventListener('click', () => {
+  giftDialog.showModal();
+  heartBurst(giftButton, 12);
+});
+
+giftClose.addEventListener('click', () => giftDialog.close());
+giftDialog.addEventListener('click', event => {
+  if (event.target === giftDialog) giftDialog.close();
+});
+
+document.querySelectorAll('.story-heart').forEach(button => {
+  button.addEventListener('click', () => {
+    const isFavorite = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(isFavorite));
+    button.setAttribute('aria-label', isFavorite ? 'إزالة الذكرى من المفضلة' : 'ضيفي الذكرى للمفضلة');
+    button.textContent = isFavorite ? '♥' : '♡';
+    heartBurst(button, isFavorite ? 6 : 3);
+  });
+});
